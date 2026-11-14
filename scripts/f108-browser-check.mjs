@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const OUT = process.argv[2] || '.', URL_ = process.argv[3] || 'http://localhost:1609/game.html?debug&play&humanturn=1&cam=game&gfx=high';
-const PORT = 9341;
+const PORT = +(process.env.CDP_PORT || 9341);
 mkdirSync(OUT, { recursive: true });
 const dir = mkdtempSync(join(tmpdir(), 'f108-'));
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -41,12 +41,21 @@ const state = () => ev(`(() => { const p = window.__petanque, r = p.renderer; co
 await sleep(2000);
 console.log('initial', JSON.stringify(await state()));
 await shot('0-start');
+// F127: the pointer check was flaky because a slow (swiftshader) drag can pass the toss dwell and become a pull that releases a throw
+// (a new turn, so the aim jumps). Now: a fast drag with no waits, the aim is read BEFORE release, and the release is a cancel (pulled up).
 const drag = async (dx) => {
-  const b = await ev(`(() => { const r = window.__petanque.renderer.canvas.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.6 }; })()`);
+  const b = await ev(`(() => { const r = window.__petanque.renderer.canvas.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height * 0.6;
+    const e = document.elementFromPoint(x, y); return { x, y, live: e === window.__petanque.renderer.canvas }; })()`);
   const mk = (type, x, y) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });
-  await mk('mousePressed', b.x, b.y);
-  for (let i = 1; i <= 6; i++) { await mk('mouseMoved', b.x + dx * i / 6, b.y); await sleep(40); }
-  await mk('mouseReleased', b.x + dx, b.y); await sleep(300);
+  // pipelined (not awaited one by one): at High the page renders slowly under swiftshader, and a press whose first move arrives after a
+  // frame (> TOSS.dwellMs) is a hold, so the dwell timer starts a pull instead of the drag turning the aim
+  const sent = [mk('mousePressed', b.x, b.y)];
+  for (let i = 1; i <= 6; i++) sent.push(mk('mouseMoved', b.x + dx * i / 6, b.y));
+  await Promise.all(sent);
+  const yaw = await ev('window.__petanque.aimYaw');
+  await mk('mouseMoved', b.x + dx, b.y - 400); // pulled up: a cancel if a pull had started
+  await mk('mouseReleased', b.x + dx, b.y - 400); await sleep(300);
+  return { yaw, live: b.live };
 };
 let fails = 0; const check = (c, msg) => { if (!c) { fails++; console.log('FAIL', msg); } };
 const seq = (process.env.SEQ || 'low,high,low,high,auto,low,auto,high').split(',');
@@ -62,8 +71,10 @@ for (const g of seq) {
   await ev('(() => { const b = document.querySelector(".pt-resume"); if (b) b.click(); else window.__petanque.setPlaying(true); })()'); await sleep(1200);
   // the drag can release a throw (a press-and-release without a pull is a roulette throw), so wait for the human's next turn
   for (let i = 0; i < 60 && !(await ev('!!(window.__petanque.pending && !window.__petanque.paused)').catch(() => false)); i++) await sleep(1000);
-  const y0 = await ev('window.__petanque.aimYaw'); await drag(120); let y1 = await ev('window.__petanque.aimYaw');
-  if (y1 === y0) { await drag(-120); y1 = await ev('window.__petanque.aimYaw'); } // at the aim limit one way
+  await sleep(1500); // the turn starts (the walk into the circle) before the toss phase is on
+  let y0 = await ev('window.__petanque.aimYaw'), d = await drag(120), y1 = d.yaw;
+  if (Math.abs(y1 - y0) <= 1e-4) { y0 = await ev('window.__petanque.aimYaw'); d = await drag(-120); y1 = d.yaw; } // at the aim limit one way
+  check(d.live, 'the canvas is not the element under the pointer');
   await shot(`${n}-${g}-after`);
   const s = await state();
   if (Math.abs(y1 - y0) <= 1e-4) console.log('diag', await ev(`(() => { const r = window.__petanque.renderer.canvas.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height * 0.6); return e.tagName + '.' + e.className + ' phase-pending=' + JSON.stringify(window.__petanque.pending) + ' flying=' + document.querySelector('#petanque').className; })()`));
