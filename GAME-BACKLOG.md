@@ -1565,3 +1565,5 @@ DECISIONS: biberon window stays at 1 cm. Order of the main.js refactor: F117 (fl
 
 ### F126 Mute button visible on the pause card (user)
 User: only the mute button should also be shown while the game is paused (today the mute, fullscreen and pause buttons are hidden while paused because Resume is on the pause card). Keep fullscreen and pause hidden when paused; show the mute button in its normal bottom-right corner position (F120 pinned cluster, --cluster-w layout: the paused card and the mute button must not overlap, the cluster keeps its slot or the mute button sits alone in the same corner), working while paused (audio setMuted, F94 audio-unlock hold rules: muting/unmuting while paused must work). Owner: hud.js, assets/css/game.css (the F32 rule that hides the cluster while paused), main.js only if the paused state toggles the cluster. Verify screenshots at 1200x800, 500x900, 844x390 in the paused state.
+
+Debug flag ?debug&reduce=1|0 added (user)
