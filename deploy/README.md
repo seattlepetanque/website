@@ -190,12 +190,23 @@ What an attacker could do with each one, and how to recover:
   computers. Anyone can revoke a token under GitHub > Settings > Applications > Authorized OAuth Apps.
 
 
-## Webhook blocked by ModSecurity (HTTP 500 from Apache)
+## Webhook blocked by ModSecurity (HTTP 418 from Apache)
 
-Symptom: GitHub shows "An exception occurred" for a push delivery and the response is Apache's generic
-500 page. The host's `~/logs/seattlepetanque.org/https/error.log` has `ModSecurity: Access denied with code 418`
-with rule 930120 ("OS File Access Attempt") matching a file name such as `package.json` in the payload.
-The `.htaccess` in `deploy/hooks/` turns ModSecurity off for `_hooks/` only (the HMAC check in `deploy.php`
-is the protection). After changing it, run `sh ~/site-src/deploy/setup-host.sh` on the host (or edit
-`~/seattlepetanque.org/_hooks/.htaccess` by hand), then redeliver the push in GitHub: expect 200 `deploy started`.
-If DreamHost rejects `SecRuleEngine Off` (500 on every request to `_hooks/`), replace it with `SecRuleRemoveById 930120`.
+Symptom: a push is not deployed. GitHub shows the delivery as failed, and the host's
+`~/logs/seattlepetanque.org/https/access.log` has `POST /_hooks/deploy.php ... 418` for it, with
+`ModSecurity: Access denied with code 418` in `error.log`. DreamHost's ModSecurity (OWASP CRS) scans GitHub's push
+payload, which lists every changed file, and blocks it when a name looks like a sensitive file
+(seen with `package.json`, `.htaccess` and `static/admin/config.yml`). deploy.php never runs, so `deploy.log` has no entry.
+
+What does NOT work: `SecRuleEngine Off` (or other Sec* directives) in `deploy/hooks/.htaccess`. DreamHost does not allow
+them there ("SecRuleEngine not allowed here" in `error.log`), and every request to `_hooks/` then returns HTTP 500,
+including `oauth.php` (the CMS login). Tried on 2026-12-12 and rolled back.
+
+What to do instead:
+- The nightly cron (03:15) deploys whatever is on `main`, so a blocked push goes live by the next morning.
+- To publish at once, run `~/site-src/deploy/deploy.sh` over SSH. It is the same script the webhook starts.
+- A permanent fix is to ask DreamHost support to whitelist `/_hooks/` in ModSecurity.
+
+Also: if a deploy stops right after "fetching origin/main", the host's git was probably running its background `gc` and
+failing with "unable to create thread" (shared-hosting thread limit). The clone has `gc.auto 0` set and `deploy.sh`
+now logs "git fetch FAILED" with git's output. After a re-clone, set it again: `git config gc.auto 0`.

@@ -80,6 +80,9 @@ else
   log "cloning $REPO_URL"
   git clone --filter=blob:none --no-checkout "$REPO_URL" "$SITE_SRC"
 fi
+# No background gc: on shared hosting it fails ("unable to create thread") and makes deploy.sh's fetch exit non-zero.
+git -C "$SITE_SRC" config gc.auto 0
+git -C "$SITE_SRC" config maintenance.auto false
 git -C "$SITE_SRC" sparse-checkout set --no-cone '/*' '!/backups/'
 git -C "$SITE_SRC" checkout "$BRANCH"
 
