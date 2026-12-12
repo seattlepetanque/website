@@ -28,7 +28,7 @@ cd "$SITE_SRC"
 log "fetching origin/main"
 # A failed fetch must leave a trace: with set -e the script would otherwise stop right here, silently.
 if ! git fetch --quiet origin main; then
-  log "git fetch FAILED (exit $?); web root left unchanged"
+  log "git fetch FAILED; web root left unchanged"
   exit 1
 fi
 # reset rather than pull: the host clone is disposable and must match origin exactly.
