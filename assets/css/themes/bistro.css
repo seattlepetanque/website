@@ -115,4 +115,4 @@
 .theme-bistro .gallery a { display: block; }
 .theme-bistro .gallery img { display: block; width: 100%; height: auto; margin: 0; border: 0; outline: 1px solid var(--line); box-shadow: none; }
 .theme-bistro .gallery figcaption { padding: .5rem .25rem .1rem; font: italic 400 1rem/1.35 var(--head); color: var(--navy); text-align: center; }
-@media (min-width: 40rem) { .theme-bistro .gallery:not(.gallery-1) { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 40rem) { .theme-bistro .gallery:not(.gallery-1) { grid-template-columns: repeat(2, 1fr); } .theme-bistro .gallery figure.wide { grid-column: 1 / -1; } }

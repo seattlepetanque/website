@@ -51,6 +51,7 @@ collections:
           - { label: "Photo", name: "image", widget: "image", choose_url: false, hint: "Click 'Choose an image', then 'Upload' to add a photo from your computer." }
           - { label: "Description", name: "alt", widget: "string", hint: "Describe the photo for people using screen readers, e.g. 'Players lined up at Lake Union Park'." }
           - { label: "Caption", name: "caption", widget: "string", required: false, hint: "Optional. Shown under the photo, e.g. 'Photo by Jeff Brann'." }
+          - { label: "Full width", name: "full_width", widget: "boolean", default: false, required: false, hint: "Show this photo across the whole page instead of in half a row. Works well for a group photo, often the first one." }
       - label: "Attachments"
         name: "attachments"
         widget: "list"

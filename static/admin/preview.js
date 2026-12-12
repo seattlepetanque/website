@@ -84,7 +84,7 @@
         kids.push(h('div', { className: 'gallery gallery-' + photos.length },
           photos.map(function (p, i) {
             var src = imgUrl(getAsset, p.image);
-            return h('figure', { key: i },
+            return h('figure', { key: i, className: p.full_width ? 'wide' : undefined },
               h('a', { href: src }, h('img', { src: src, alt: p.alt || '' })),
               p.caption ? h('figcaption', {}, p.caption) : null);
           })));

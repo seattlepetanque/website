@@ -17,7 +17,7 @@
   {{- with .Params.photos }}
   <div class="gallery gallery-{{ len . }}">
     {{- range $i, $p := . }}{{ with $p.image }}
-    <figure><a href="{{ . }}"><img src="{{ . }}" alt="{{ $p.alt }}"{{ if gt $i 0 }} loading="lazy"{{ end }}></a>{{ with $p.caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+    <figure{{ if $p.full_width }} class="wide"{{ end }}><a href="{{ . }}"><img src="{{ . }}" alt="{{ $p.alt }}"{{ if gt $i 0 }} loading="lazy"{{ end }}></a>{{ with $p.caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
     {{- end }}{{ end }}
   </div>
   {{- end }}
