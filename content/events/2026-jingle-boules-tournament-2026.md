@@ -6,6 +6,7 @@ map_url: https://maps.app.goo.gl/U9FCjXXRGvMg4LAV8
 photos:
   - image: /images/933003814_1671001578059964_5564610692177047306_n.jpg
     alt: Group photo of the participants.
+    full_width: true
   - image: /images/932201465_1671001628059959_2539036841934515736_n.jpg
     alt: Trying to take the point.
   - image: /images/935709723_1671001978059924_8750017617903122207_n.jpg
