@@ -109,10 +109,10 @@
   .theme-bistro .hero { border-width: 6px; }
 }
 .theme-bistro .datetile--recurring .datetile-top { font-size: .68rem; letter-spacing: .03em; white-space: nowrap; }
-/* event photo gallery: cream mat, thin navy frame, italic serif captions */
-.theme-bistro .gallery { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 2rem 0; }
+/* event photo gallery: cream mat, thin navy frame, italic serif captions; photos show whole (no crop), top-aligned in two columns */
+.theme-bistro .gallery { display: grid; grid-template-columns: 1fr; align-items: start; gap: 1.5rem; margin: 2rem 0; }
 .theme-bistro .gallery figure { margin: 0; padding: 8px; background: var(--paper); border: 1px solid var(--navy); box-shadow: 0 6px 18px rgba(20,40,75,.2); }
 .theme-bistro .gallery a { display: block; }
-.theme-bistro .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 0; border: 0; outline: 1px solid var(--line); box-shadow: none; }
+.theme-bistro .gallery img { display: block; width: 100%; height: auto; margin: 0; border: 0; outline: 1px solid var(--line); box-shadow: none; }
 .theme-bistro .gallery figcaption { padding: .5rem .25rem .1rem; font: italic 400 1rem/1.35 var(--head); color: var(--navy); text-align: center; }
 @media (min-width: 40rem) { .theme-bistro .gallery:not(.gallery-1) { grid-template-columns: repeat(2, 1fr); } }
