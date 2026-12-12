@@ -6,7 +6,7 @@ The source for [seattlepetanque.org](https://seattlepetanque.org). The site is a
 
 1. Go to https://seattlepetanque.org/admin/ and log in with GitHub. Ask the site admin for access first.
 2. To add an event, open **Events**, click **New Event**, and fill in the title, start date and time, and location. Add a description under **Details**. Optional fields such as photos, a map link, or a short summary can be left blank. Under **Photos**, click **Add photo** as many times as you like; each photo needs a short description for screen readers and can have a caption such as "Photo by Maggie".
-3. **Upcoming and Past are automatic.** An event appears under Upcoming until its date has passed (or its end date, if you set one), then it moves to Past. You don't need to change anything. Recurring events, such as "Every Saturday 10am", always show under Upcoming.
+3. **Upcoming and Past are automatic.** An event appears under Upcoming until its date has passed (or its end date, if you set one), then it moves to **Recent**, where it shows as a photo card (the first photo, with the summary) for 6 months, and after that to a compact **Archive** grouped by year. You don't need to change anything. The 6 months is `events_recent_months` in `data/settings.yaml`. Recurring events, such as "Every Saturday 10am", always show under Upcoming.
 4. The right side of the editor shows a preview of how your entry will look on the site. When you're happy with it, click **Publish**.
 5. The change appears on the website a minute or so later. To fix a mistake, just edit the entry and publish again.
 
@@ -167,7 +167,7 @@ The `events/` and `blog/` folders have no `_index.md` file on purpose. Decap wou
 
 ## Deploying
 
-The site is built on the DreamHost host, not on your computer. On every push to `main`, a GitHub webhook starts `deploy/deploy.sh` on the host. That script pulls the latest code and runs the Hugo build into the web root. A nightly cron job runs the same script, so past events move to Past even when nothing has been pushed. If a build fails, the live site keeps the last good version.
+The site is built on the DreamHost host, not on your computer. On every push to `main`, a GitHub webhook starts `deploy/deploy.sh` on the host. That script pulls the latest code and runs the Hugo build into the web root. A nightly cron job runs the same script, so events move from Upcoming to Recent to Archive even when nothing has been pushed. If a build fails, the live site keeps the last good version.
 
 For setup steps, the webhook configuration, the cron job, and log and rollback instructions, see [deploy/README.md](deploy/README.md).
 

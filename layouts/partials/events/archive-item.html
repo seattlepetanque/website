@@ -1,0 +1,3 @@
+{{- /* One compact row in the events archive. */ -}}
+{{- $n := 0 -}}{{- range .Params.photos | default slice }}{{ if .image }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if ge $n 1 }}<span class="archive-count" title="{{ $n }} photo{{ if gt $n 1 }}s{{ end }}">&#128247; {{ $n }}</span>{{ end }}</li>

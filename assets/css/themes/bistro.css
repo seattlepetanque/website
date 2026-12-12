@@ -41,7 +41,8 @@
 /* section headings with French subtitles */
 .theme-bistro .events-list h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; border-bottom: 1px solid var(--navy); padding-bottom: .4rem; }
 .theme-bistro .events-list h2::after { content: "À venir"; font: italic 400 1.1rem/1 var(--head); color: var(--red); }
-.theme-bistro .events-past h2::after { content: "Passés"; }
+.theme-bistro .events-recent h2::after { content: "Souvenirs récents"; }
+.theme-bistro .events-archive h2::after { content: "Archives"; }
 /* events: enamel plaque + menu card */
 .theme-bistro .item { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 1.25rem; margin: 0 0 1rem; background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--red); box-shadow: 0 2px 0 var(--line); }
 .theme-bistro .item p { margin: .15rem 0; }
@@ -56,20 +57,40 @@
 .theme-bistro .event-item h3 a:hover { color: var(--red); text-decoration: underline; }
 .theme-bistro .meta { color: var(--muted); font-size: 1rem; }
 .theme-bistro .event-item .when { color: var(--red); font-style: italic; font-weight: 600; }
-.theme-bistro .event-item.is-past { background: #efe8d6; border-left-color: #8d8a82; box-shadow: none; }
-.theme-bistro .event-item.is-past .datetile { background: #5b6272; box-shadow: 0 0 0 2px #5b6272; border-color: #efe8d6; }
-.theme-bistro .event-item.is-past h3 a { color: #454b5c; }
-.theme-bistro .event-item.is-past .when { color: #4d5468; font-weight: 400; }
-.theme-bistro .badge { display: inline-block; font: 400 .75rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #454b5c; border: 1px solid #454b5c; padding: .25rem .45rem; border-radius: 3px; vertical-align: middle; margin-left: .4rem; }
+.theme-bistro .badge { display: inline-block; font: 400 .75rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--navy2); border: 1px solid var(--navy2); padding: .25rem .45rem; border-radius: 3px; vertical-align: middle; margin-left: .4rem; }
 .theme-bistro .more a { display: inline-block; text-decoration: none; background: var(--red); color: #fff; padding: .6rem 1.6rem; border: 2px solid var(--red); border-radius: 3px; font: italic 400 1.2rem/1.2 var(--head); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3px rgba(255,255,255,.7); }
 .theme-bistro .more a:hover { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px rgba(255,255,255,.7); }
 .theme-bistro .event-detail, .theme-bistro .blog-post { max-width: 46rem; margin-inline: auto; }
 .theme-bistro .event-detail .when { display: inline-block; background: var(--navy2); color: #fff; border: 3px solid #fff; border-radius: 10px; box-shadow: 0 0 0 2px var(--navy2); padding: .35rem .9rem; margin: .25rem 2px; font-style: normal; font-size: 1.05rem; }
-.theme-bistro .event-detail.is-past .when { background: #5b6272; box-shadow: 0 0 0 2px #5b6272; }
 .theme-bistro .blog-item { display: block; }
 .theme-bistro .blog-item h2 { font-size: 1.6rem; margin: 0 0 .3rem; }
 .theme-bistro .blog-item h2 a { color: var(--navy); text-decoration: none; }
 .theme-bistro .blog-item h2 a:hover { color: var(--red); text-decoration: underline; }
+/* F-events: recent events as photo cards, older ones as a compact archive */
+.theme-bistro .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.theme-bistro .card { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; color: #fff; text-decoration: none; background: var(--navy); border: 8px solid var(--paper); outline: 1px solid var(--line); box-shadow: 0 6px 18px rgba(20,40,75,.22); transition: transform .15s, box-shadow .15s; }
+.theme-bistro .card:hover, .theme-bistro .card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20,40,75,.32); color: #fff; }
+.theme-bistro .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.theme-bistro .card-shade { position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(20,40,75,.93) 88%); }
+.theme-bistro .card--nophoto { background: linear-gradient(160deg, var(--navy2), var(--navy)); }
+.theme-bistro .card--nophoto .card-date { top: 50%; left: 50%; transform: translate(-50%, -78%); }
+.theme-bistro .card-date { position: absolute; top: .7rem; left: .7rem; transform: scale(.72); transform-origin: top left; }
+.theme-bistro .card--nophoto .card-date { transform: translate(-50%, -78%) scale(1.15); transform-origin: center; }
+.theme-bistro .card-count { position: absolute; top: .8rem; right: .8rem; background: rgba(255,250,240,.94); color: var(--navy); font: 600 .8rem/1 system-ui, sans-serif; padding: .4rem .6rem; border-radius: 999px; }
+.theme-bistro .card-text { position: absolute; left: 0; right: 0; bottom: 0; display: block; padding: 1rem 1.1rem; }
+.theme-bistro .card h3 { color: #fff; font-size: 1.65rem; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.theme-bistro .card h3::after { content: ""; display: block; height: 4px; width: 5rem; margin: .45rem 0; background: var(--tricolore); border: 1px solid rgba(255,255,255,.4); }
+.theme-bistro .card-where, .theme-bistro .card-summary { display: block; font-size: 1rem; line-height: 1.4; color: #f3ecda; }
+.theme-bistro .card-where { font-style: italic; color: #e8d9b8; font-size: .95rem; }
+.theme-bistro .archive-year { font: italic 400 1.2rem var(--head); color: var(--red); margin: 1.4rem 0 .4rem; }
+.theme-bistro .archive { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.theme-bistro .archive li { display: flex; gap: 1rem; align-items: baseline; padding: .55rem .25rem; border-bottom: 1px solid var(--line); }
+.theme-bistro .archive time { flex: none; width: 6rem; color: var(--muted); font-size: 1rem; }
+.theme-bistro .archive a { color: var(--navy); text-decoration: none; font: 400 1.15rem var(--head); }
+.theme-bistro .archive a:hover { color: var(--red); text-decoration: underline; }
+.theme-bistro .archive-count { margin-left: auto; color: var(--muted); font-size: .9rem; }
+@media (max-width: 640px) { .theme-bistro .cards { grid-template-columns: minmax(0, 1fr); } .theme-bistro .archive time { width: 4.5rem; } }
+@media (prefers-reduced-motion: reduce) { .theme-bistro .card:hover, .theme-bistro .card:focus-visible { transform: none; } }
 /* footer */
 .theme-bistro .site-footer { background: var(--navy); color: var(--cream); border-top: 6px solid transparent; border-image: var(--tricolore) 1; padding: 2rem max(1rem, calc((100% - 66rem) / 2)) 2.25rem; text-align: center; }
 .theme-bistro .site-footer p { margin: .3rem 0; }

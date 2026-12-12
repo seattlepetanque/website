@@ -1,10 +1,14 @@
-{{- /* Classify events. Input: a page collection. Returns dict with "upcoming" and "past". */ -}}
+{{- /* Classify events. Input: a page collection. Returns dict with "upcoming", "past" (all past), and "past" split into "recent" (ended within events_recent_months, default 6) and "archive". */ -}}
 {{- /* An offset-less timestamp parses in the site timeZone, so this yields that location. */ -}}
 {{- $loc := (time.AsTime "2000-01-01").Location -}}
 {{- $today := (now.In $loc).Format "2006-01-02" -}}
 {{- $recurring := slice -}}
 {{- $dated := slice -}}
 {{- $past := slice -}}
+{{- $months := int (hugo.Data.settings.events_recent_months | default 6) -}}
+{{- $cutoff := ((now.In $loc).AddDate 0 (mul -1 $months) 0).Format "2006-01-02" -}}
+{{- $recent := slice -}}
+{{- $archive := slice -}}
 {{- range . -}}
   {{- $end := .Date -}}
   {{- with .Params.end_date -}}{{- $end = . | time.AsTime -}}{{- end -}}
@@ -13,9 +17,10 @@
     {{- $recurring = $recurring | append . -}}
   {{- else if lt $endDay $today -}}
     {{- $past = $past | append . -}}
+    {{- if ge $endDay $cutoff -}}{{- $recent = $recent | append . -}}{{- else -}}{{- $archive = $archive | append . -}}{{- end -}}
   {{- else -}}
     {{- $dated = $dated | append . -}}
   {{- end -}}
 {{- end -}}
 {{- $upcoming := (sort $recurring "Title" "asc") | append (sort $dated "Date" "asc") -}}
-{{- return (dict "upcoming" $upcoming "past" (sort $past "Date" "desc")) -}}
+{{- return (dict "upcoming" $upcoming "past" (sort $past "Date" "desc") "recent" (sort $recent "Date" "desc") "archive" (sort $archive "Date" "desc")) -}}

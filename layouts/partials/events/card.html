@@ -1,0 +1,15 @@
+{{- /* Photo card for a recent past event. Falls back to a navy card when the event has no photo. */ -}}
+{{- $photos := .Params.photos | default slice -}}
+{{- $img := "" -}}{{- with index $photos 0 }}{{ $img = .image | default "" }}{{ end -}}
+{{- $n := 0 -}}{{- range $photos }}{{ if .image }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+<a class="card{{ if not $img }} card--nophoto{{ end }}" href="{{ .RelPermalink }}">
+  {{- with $img }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+  <span class="card-shade"></span>
+  <span class="datetile card-date" aria-hidden="true"><span class="datetile-top">{{ .Date.Format "Jan" }}</span><span class="datetile-big">{{ .Date.Format "2" }}</span><span class="datetile-year">{{ .Date.Format "2006" }}</span></span>
+  {{- if ge $n 1 }}<span class="card-count">&#128247; {{ $n }} photo{{ if gt $n 1 }}s{{ end }}</span>{{ end }}
+  <div class="card-text">
+    <h3>{{ .Title }}</h3>
+    {{- with .Params.location }}<span class="card-where">{{ . }}</span>{{ end }}
+    {{- with .Params.summary }}<span class="card-summary">{{ . }}</span>{{ end }}
+  </div>
+</a>

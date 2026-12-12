@@ -26,7 +26,7 @@ collections:
   - name: events
     label: "Events"
     label_singular: "Event"
-    description: "Tournaments, socials and other club events. Past events move to the Past list automatically after their date."
+    description: "Tournaments, socials and other club events. Past events move to Recent (photo cards, for 6 months) and then to the Archive automatically after their date."
     folder: content/events
     create: true
     # No _index.md here on purpose: Decap would list it as an event. The intro text
@@ -46,7 +46,7 @@ collections:
         collapsed: false
         label_singular: "photo"
         summary: "{{fields.alt}}"
-        hint: "Optional. Add as many photos as you like. The first one is used as the thumbnail in event lists."
+        hint: "Optional. Add as many photos as you like. The first one is the card photo in the Recent list. Events without a photo get a plain navy card."
         fields:
           - { label: "Photo", name: "image", widget: "image", choose_url: false, hint: "Click 'Choose an image', then 'Upload' to add a photo from your computer." }
           - { label: "Description", name: "alt", widget: "string", hint: "Describe the photo for people using screen readers, e.g. 'Players lined up at Lake Union Park'." }

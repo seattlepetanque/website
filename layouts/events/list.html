@@ -6,10 +6,27 @@
   <h2>Upcoming</h2>
   {{ partial "events/upcoming-list.html" $split }}
 </section>
-{{ with $split.past }}
-<section class="events-list events-past">
-  <h2>Past</h2>
-  {{ range . }}{{ partial "events/item.html" . }}{{ end }}
+{{ with $split.recent }}
+<section class="events-list events-recent">
+  <h2>Recent</h2>
+  <div class="cards">{{ range . }}{{ partial "events/card.html" . }}{{ end }}</div>
+</section>
+{{ end }}
+{{ with $split.archive }}
+<section class="events-list events-archive">
+  <h2>Archive</h2>
+  {{- $year := "" }}
+  {{- range . }}
+    {{- $y := .Date.Format "2006" }}
+    {{- if ne $y $year }}
+      {{- if $year }}</ul>{{ end }}
+  <h3 class="archive-year">{{ $y }}</h3>
+  <ul class="archive">
+      {{- $year = $y }}
+    {{- end }}
+    {{ partial "events/archive-item.html" . }}
+  {{- end }}
+  </ul>
 </section>
 {{ end }}
 {{ end }}
